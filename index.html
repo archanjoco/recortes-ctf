@@ -71,6 +71,12 @@ nav .in{max-width:520px;margin:0 auto;display:flex;gap:12px;overflow-x:auto;scro
 .toast.on{opacity:1}
 #palco{touch-action:none}
 .dica{text-align:center;color:var(--mu);font-size:12.5px;margin-top:6px}
+.nav2{display:flex;gap:8px;margin-top:8px}.nav2 button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--ln,#333);background:none;color:inherit;font:600 14px/1 inherit}
+#palco .mov{position:absolute;inset:0;transition:transform .22s ease}
+#arr{position:absolute;left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:600 14px/1 system-ui;display:none;z-index:6;pointer-events:none}
+#arr.on{display:block}
+#som{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:7;display:none;border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#111;font:700 15px/1 system-ui;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#som.on{display:block}
 .dapreg{margin-top:18px}.dapreg h4{font:700 15px/1.3 Inter;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .dapreg h4 button{min-height:34px;font-size:13px;padding:0 12px;border-radius:999px}
 .rk.cur{background:#2a1a12;box-shadow:inset 3px 0 var(--fire)}
@@ -104,9 +110,11 @@ textarea:focus-visible{outline:2px solid var(--fire)}
     <div id="vAss">
       <div class="chips" id="chips"></div>
       <div id="palco">
-        <div class="yt"><div id="player"></div></div>
+        <div class="mov" id="mov"><div class="yt"><div id="player"></div></div>
         <div id="toque"></div>
-        <div id="leg"></div>
+        <div id="leg"></div></div>
+        <button id="som">🔇 Toque para ativar o som</button>
+        <div id="arr"></div>
         <div id="selo"></div>
         <div id="prog"><div><i id="pb"></i></div><span id="pt">0:00</span></div>
         <div id="ini" class="on"><span>Toque no vídeo para começar</span></div>
@@ -115,6 +123,7 @@ textarea:focus-visible{outline:2px solid var(--fire)}
       <div class="info"><h2 id="tit"></h2><p id="sub"></p></div>
       <div class="acoes"><button id="bApr" class="apr">Aprovar</button><button id="bRep" class="rep">Reprovar</button><button id="bObs">Comentar</button></div>
       <div class="nota-salva" id="notaSalva" hidden></div>
+      <div class="nav2"><button id="bAnt">↑ Anterior</button><button id="bProx">Próximo ↓</button></div>
       <div class="dica" id="cont"></div>
       <button class="verpreg" id="bVerPreg"></button>
       <div class="dapreg" id="daPreg" hidden></div>
@@ -186,16 +195,17 @@ async function mostrar(tocar){
   if(!r){ atual=null;$("tit").textContent="Nenhum recorte com esse filtro";$("sub").textContent="";$("cont").textContent="";return; }
   atual={...r,w:[],f:[[r.i,r.e]]};
   $("tit").textContent=r.t; $("sub").textContent=`${r.pt} · ${dt(r.d)}`;
-  $("selo").textContent=selo(r); $("cont").textContent=`${pos+1} de ${lista.length} · arraste para cima para o próximo`; pintarPreg();
+  $("selo").textContent=selo(r); $("cont").textContent=`${pos+1} de ${lista.length} · no vídeo, arraste para cima para o próximo`; pintarPreg();
   $("leg").textContent=""; $("pb").style.width="0"; $("pt").textContent="0:00 / "+mmss(r.dl);
   pintarAprov();
+  if(player&&(tocar||jaTocou)) player.loadVideoById({videoId:r.v,startSeconds:r.i}); // ainda dentro do toque: o celular mantém o som
   if(!palavras[r.v]) palavras[r.v]=fetch("dados/v/"+r.v+".json").then(x=>x.json()).catch(()=>({}));
   const pv=await palavras[r.v]; if(lista[pos]!==r) return;
   const d=pv[r.k]||{w:[],f:[[r.i,r.e]]};
   atual={...r,w:blocos(d.w),f:d.f.length?d.f:[[r.i,r.e]]};
   if(!player) return criarPlayer();
   const ini=atual.f[0][0];
-  if(tocar||jaTocou) player.loadVideoById({videoId:r.v,startSeconds:ini}); else player.cueVideoById({videoId:r.v,startSeconds:ini});
+  if(tocar||jaTocou){ if(Math.abs(ini-r.i)>0.3) player.seekTo(ini,true); } else player.cueVideoById({videoId:r.v,startSeconds:ini});
 }
 function blocos(ws){ // até 3 palavras por legenda, quebrando na pontuação
   const out=[];let b=[];
@@ -251,8 +261,18 @@ function criarPlayer(){
   if(player||!apiOk||!atual) return;
   player=new YT.Player("player",{videoId:atual.v,playerVars:{cc_lang_pref:'none',controls:0,disablekb:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,fs:0,cc_load_policy:0,start:Math.floor(atual.f[0][0])},
     events:{onReady:()=>{ if(location.search.includes("mudo")) player.mute(); player.cueVideoById({videoId:atual.v,startSeconds:atual.f[0][0]}); setInterval(tick,40); },
-            onApiChange:()=>semCC(), onStateChange:e=>{ if(e.data===1||e.data===3) semCC(); if(e.data===1){ if(!jaTocou){jaTocou=true;$("palco").classList.add("ativo");$("ini").classList.remove("on");} if(location.search.includes("mudo")) player.mute(); } }}});
+            onApiChange:()=>semCC(), onStateChange:e=>{ if(pedeSom&&(e.data===2||e.data===1)){ pedeSom=false; player.unMute(); player.setVolume(100); player.playVideo(); $("palco").classList.add("ativo"); $("som").textContent="🔇 Toque para ativar o som"; setTimeout(()=>$("som").classList.toggle("on",player.isMuted()),600); } if(e.data===1||e.data===3) semCC(); if(e.data===1){ garantirSom(); if(!jaTocou){jaTocou=true;$("palco").classList.add("ativo");$("ini").classList.remove("on");} if(location.search.includes("mudo")) player.mute(); } }}});
 }
+function garantirSom(){
+  if(location.search.includes("mudo")) return;
+  try{ player.unMute(); player.setVolume(100); }catch(_){}
+  setTimeout(()=>{ try{ $("som").classList.toggle("on",player.isMuted()); }catch(_){} },600);
+}
+let pedeSom=false;
+$("som").onclick=e=>{ e.stopPropagation(); player.unMute(); player.setVolume(100); player.playVideo();
+  setTimeout(()=>{ if(!player.isMuted()){ $("som").classList.remove("on"); return; }
+    // o navegador só libera o som com um toque dentro do próprio vídeo do YouTube
+    pedeSom=true; $("palco").classList.remove("ativo"); $("som").textContent="🔇 Agora toque no vídeo"; },500); };
 window.onYouTubeIframeAPIReady=()=>{apiOk=true;criarPlayer();};
 function tick(){
   if(!atual||!player?.getCurrentTime||fim) return;
@@ -276,7 +296,7 @@ function pintarPreg(){
   if(!dentro){ $("daPreg").hidden=true; return; }
   $("daPreg").innerHTML=`<h4>Todos os recortes desta pregação (${todos.length})<button data-sair="1">Sair da pregação</button></h4>`+(()=>{const o=porPreg;porPreg=true;const h=todos.map(x=>linha(x).replace('class="rk"',x.k===r.k?'class="rk cur"':'class="rk"')).join("");porPreg=o;return h;})();
 }
-function prox(d){ if(!lista.length) return; pos=(pos+d+lista.length)%lista.length; mostrar(true); }
+function prox(d){ if(!lista.length) return; const n=pos+d; if(n<0||n>=lista.length){ $("cont").textContent=n<0?"Este já é o primeiro recorte":"Este é o último recorte"; return; } pos=n; mostrar(true); }
 const linha=r=>`<div class="rk" data-k="${esc(r.k)}"><b>${r.rank}</b><div><div class="t">${esc(r.t)}</div><div class="m">${esc(r.c)} · ${mmss(r.dl)}${porPreg?"":" · "+esc(r.pt)}${fb[r.k]?.rep||r.s==="Reprovado"?' · <span class="no">✕ reprovado</span>':""}${aprov.has(r.k)||r.s==="Aprovado"||r.s==="Publicado"?' · <span class="ok">✓ '+(r.s==="Publicado"?"publicado":"aprovado")+"</span>":""}</div></div><div class="n${r.n>=9?" a":""}">${r.n}</div></div>`;
 function renderRank(){
   if(!P) return;
@@ -307,13 +327,21 @@ $("rank").onclick=e=>{const c=e.target.closest(".rk"); if(c) abrirRecorte(c.data
 $("vPre").onclick=e=>{const c=e.target.closest(".pr"); if(!c) return; aba("ass"); verPregacao(c.dataset.v); window.scrollTo({top:0});};
 $("toque").onclick=()=>{ if(!player) return; if(player.getPlayerState()===1) player.pauseVideo(); else player.playVideo(); };
 $("fProx").onclick=()=>prox(1);
-// arrastar para cima = próximo, para baixo = anterior (como Reels/Shorts)
-{ let y0=null,x0=0,t0=0; const z=$("palco");
-  z.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX;t0=Date.now();},{passive:true});
-  z.addEventListener("touchend",e=>{ if(y0==null) return; const dy=e.changedTouches[0].clientY-y0, dx=e.changedTouches[0].clientX-x0; y0=null;
-    if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.3&&Date.now()-t0<800){ e.preventDefault(); prox(dy<0?1:-1); } });
+// arrastar no vídeo: o vídeo acompanha o dedo; só troca se passar de 1/4 da altura (dá para desistir voltando o dedo)
+{ let y0=null,x0=0,dy=0; const z=$("palco"), mv=$("mov"), ar=$("arr");
+  const lim=()=>z.clientHeight*0.25;
+  z.addEventListener("touchstart",e=>{ if(e.target.closest("#fimc button,#som")) return; y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;mv.style.transition="none"; },{passive:true});
+  z.addEventListener("touchmove",e=>{ if(y0==null) return; dy=e.touches[0].clientY-y0; const dx=e.touches[0].clientX-x0;
+    if(Math.abs(dy)<Math.abs(dx)) return; e.preventDefault();
+    mv.style.transform=`translateY(${dy*0.6}px)`;
+    const passou=Math.abs(dy)>lim();
+    ar.textContent=dy<0?(passou?"Solte para o próximo":"↑ Próximo"):(passou?"Solte para o anterior":"↓ Anterior");
+    ar.style.top=dy<0?"auto":"14px"; ar.style.bottom=dy<0?"60px":"auto"; ar.classList.toggle("on",Math.abs(dy)>20); },{passive:false});
+  z.addEventListener("touchend",()=>{ if(y0==null) return; y0=null; ar.classList.remove("on"); mv.style.transition=""; mv.style.transform="";
+    if(Math.abs(dy)>lim()) prox(dy<0?1:-1); dy=0; });
   let roda=0; z.addEventListener("wheel",e=>{ e.preventDefault(); if(Date.now()-roda<700||Math.abs(e.deltaY)<20) return; roda=Date.now(); prox(e.deltaY>0?1:-1); },{passive:false});
 }
+$("bAnt").onclick=()=>prox(-1); $("bProx").onclick=()=>prox(1);
 $("bVerPreg").onclick=()=>{ const v=atual?.v; if(!v) return; if(soPreg===v){ $("daPreg").hidden=!$("daPreg").hidden; pintarPreg(); return; } verPregacao(v,atual.k); };
 $("daPreg").onclick=e=>{ const c=e.target.closest(".rk"); if(c){ pos=Math.max(0,lista.findIndex(r=>r.k===c.dataset.k)); mostrar(true); window.scrollTo({top:0,behavior:"smooth"}); return; }
   if(e.target.closest("[data-sair]")){ soPreg=null; montarChips(); filtrar(0); } };
