@@ -34,7 +34,7 @@ header h1{font:700 19px/1.1 Inter;margin:0}header h1 small{display:block;font-we
 #prog div{flex:1;height:4px;background:rgba(255,255,255,.28);border-radius:4px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#fff}
 #fimc,#ini{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,9,8,.93);padding:20px;text-align:center}
 #fimc.on,#ini.on{display:flex}
-#ini{background:none;pointer-events:none}
+#ini{background:linear-gradient(#000 0,#000 11%,transparent 24%,transparent 76%,#000 89%);pointer-events:none}
 #ini span{background:rgba(0,0,0,.65);padding:8px 14px;border-radius:999px;font-size:14px;margin-top:130px}
 #fimc p{margin:0 0 4px;color:var(--mu);font-size:14px}
 .big{min-height:50px;font-weight:700;font-size:15px;width:min(220px,90%)}
@@ -154,6 +154,7 @@ const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%
 const dt=d=>d?d.split("-").reverse().join("/"):"";
 const ini2=n=>n.split(/\s+/).filter(w=>w.length>2||/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
 const CATS=["Todas","Frase de impacto","Exortação","Engraçado","História","Encorajamento","Profundo","Ensino"];
+const CEL=matchMedia("(pointer:coarse)").matches; // celular: o som só sai se o próprio toque iniciar o vídeo dentro do YouTube
 let CFG=null,P=null,lista=[],pos=0,cat="Todas",soPreg=null,porPreg=false,player=null,apiOk=!!(window.YT&&YT.loaded),jaTocou=false,atual=null,palavras={},fim=false;
 const aprov=new Set(JSON.parse((()=>{try{return localStorage.getItem("ctf-aprov")}catch(e){return null}})()||"[]"));
 const fb=JSON.parse((()=>{try{return localStorage.getItem("ctf-fb")}catch(e){return null}})()||"{}"); // chave -> {rep:motivo, obs:texto}
@@ -195,17 +196,18 @@ async function mostrar(tocar){
   if(!r){ atual=null;$("tit").textContent="Nenhum recorte com esse filtro";$("sub").textContent="";$("cont").textContent="";return; }
   atual={...r,w:[],f:[[r.i,r.e]]};
   $("tit").textContent=r.t; $("sub").textContent=`${r.pt} · ${dt(r.d)}`;
-  $("selo").textContent=selo(r); $("cont").textContent=`${pos+1} de ${lista.length} · no vídeo, arraste para cima para o próximo`; pintarPreg();
+  $("selo").textContent=selo(r); $("cont").textContent=`${pos+1} de ${lista.length} · com o vídeo tocando, arraste para cima para o próximo`; pintarPreg();
   $("leg").textContent=""; $("pb").style.width="0"; $("pt").textContent="0:00 / "+mmss(r.dl);
   pintarAprov();
-  if(player&&(tocar||jaTocou)) player.loadVideoById({videoId:r.v,startSeconds:r.i}); // ainda dentro do toque: o celular mantém o som
+  if(player&&!CEL&&(tocar||jaTocou)) player.loadVideoById({videoId:r.v,startSeconds:r.i});
+  if(CEL){ $("palco").classList.remove("ativo"); $("ini").firstElementChild.textContent="Toque no vídeo para ouvir"; $("ini").classList.add("on"); }
   if(!palavras[r.v]) palavras[r.v]=fetch("dados/v/"+r.v+".json").then(x=>x.json()).catch(()=>({}));
   const pv=await palavras[r.v]; if(lista[pos]!==r) return;
   const d=pv[r.k]||{w:[],f:[[r.i,r.e]]};
   atual={...r,w:blocos(d.w),f:d.f.length?d.f:[[r.i,r.e]]};
   if(!player) return criarPlayer();
   const ini=atual.f[0][0];
-  if(tocar||jaTocou){ if(Math.abs(ini-r.i)>0.3) player.seekTo(ini,true); } else player.cueVideoById({videoId:r.v,startSeconds:ini});
+  if(!CEL&&(tocar||jaTocou)){ if(Math.abs(ini-r.i)>0.3) player.seekTo(ini,true); } else player.cueVideoById({videoId:r.v,startSeconds:ini});
 }
 function blocos(ws){ // até 3 palavras por legenda, quebrando na pontuação
   const out=[];let b=[];
@@ -261,18 +263,13 @@ function criarPlayer(){
   if(player||!apiOk||!atual) return;
   player=new YT.Player("player",{videoId:atual.v,playerVars:{cc_lang_pref:'none',controls:0,disablekb:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,fs:0,cc_load_policy:0,start:Math.floor(atual.f[0][0])},
     events:{onReady:()=>{ if(location.search.includes("mudo")) player.mute(); player.cueVideoById({videoId:atual.v,startSeconds:atual.f[0][0]}); setInterval(tick,40); },
-            onApiChange:()=>semCC(), onStateChange:e=>{ if(pedeSom&&(e.data===2||e.data===1)){ pedeSom=false; player.unMute(); player.setVolume(100); player.playVideo(); $("palco").classList.add("ativo"); $("som").textContent="🔇 Toque para ativar o som"; setTimeout(()=>$("som").classList.toggle("on",player.isMuted()),600); } if(e.data===1||e.data===3) semCC(); if(e.data===1){ garantirSom(); if(!jaTocou){jaTocou=true;$("palco").classList.add("ativo");$("ini").classList.remove("on");} if(location.search.includes("mudo")) player.mute(); } }}});
+            onApiChange:()=>semCC(), onStateChange:e=>{ if(e.data===1||e.data===3) semCC();
+              const tocando=e.data===1||e.data===3; $("palco").classList.toggle("ativo",tocando); $("ini").classList.toggle("on",!tocando&&!fim);
+              if(e.data===2) $("ini").firstElementChild.textContent="Pausado · toque no vídeo para continuar";
+              if(e.data===1){ jaTocou=true; if(location.search.includes("mudo")) player.mute(); else setTimeout(()=>{ try{ $("som").classList.toggle("on",player.isMuted()); }catch(_){} },700); } }}});
 }
-function garantirSom(){
-  if(location.search.includes("mudo")) return;
-  try{ player.unMute(); player.setVolume(100); }catch(_){}
-  setTimeout(()=>{ try{ $("som").classList.toggle("on",player.isMuted()); }catch(_){} },600);
-}
-let pedeSom=false;
-$("som").onclick=e=>{ e.stopPropagation(); player.unMute(); player.setVolume(100); player.playVideo();
-  setTimeout(()=>{ if(!player.isMuted()){ $("som").classList.remove("on"); return; }
-    // o navegador só libera o som com um toque dentro do próprio vídeo do YouTube
-    pedeSom=true; $("palco").classList.remove("ativo"); $("som").textContent="🔇 Agora toque no vídeo"; },500); };
+// se o YouTube ainda assim tocar mudo: desmuta parado e pede um toque no próprio vídeo
+$("som").onclick=e=>{ e.stopPropagation(); player.pauseVideo(); player.unMute(); player.setVolume(100); $("som").classList.remove("on"); };
 window.onYouTubeIframeAPIReady=()=>{apiOk=true;criarPlayer();};
 function tick(){
   if(!atual||!player?.getCurrentTime||fim) return;
