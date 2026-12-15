@@ -274,7 +274,7 @@ function pintarPreg(){
   $("bVerPreg").hidden=dentro&&!$("daPreg").hidden;
   $("bVerPreg").textContent=dentro?`Mostrar os ${todos.length} recortes desta pregação`:`Ver os ${todos.length} recortes desta pregação`;
   if(!dentro){ $("daPreg").hidden=true; return; }
-  $("daPreg").innerHTML=`<h4>Todos os recortes desta pregação (${todos.length})<button data-sair="1">Sair da pregação</button></h4>`+todos.map(x=>linha(x).replace('class="rk"',x.k===r.k?'class="rk cur"':'class="rk"')).join("");
+  $("daPreg").innerHTML=`<h4>Todos os recortes desta pregação (${todos.length})<button data-sair="1">Sair da pregação</button></h4>`+(()=>{const o=porPreg;porPreg=true;const h=todos.map(x=>linha(x).replace('class="rk"',x.k===r.k?'class="rk cur"':'class="rk"')).join("");porPreg=o;return h;})();
 }
 function prox(d){ if(!lista.length) return; pos=(pos+d+lista.length)%lista.length; mostrar(true); }
 const linha=r=>`<div class="rk" data-k="${esc(r.k)}"><b>${r.rank}</b><div><div class="t">${esc(r.t)}</div><div class="m">${esc(r.c)} · ${mmss(r.dl)}${porPreg?"":" · "+esc(r.pt)}${fb[r.k]?.rep||r.s==="Reprovado"?' · <span class="no">✕ reprovado</span>':""}${aprov.has(r.k)||r.s==="Aprovado"||r.s==="Publicado"?' · <span class="ok">✓ '+(r.s==="Publicado"?"publicado":"aprovado")+"</span>":""}</div></div><div class="n${r.n>=9?" a":""}">${r.n}</div></div>`;
