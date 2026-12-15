@@ -2,200 +2,245 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Recortes CTF</title>
-<meta name="description" content="Recortes sugeridos das pregações da CTF Novo Hamburgo, tocados direto do YouTube sobre a transcrição.">
+<meta name="description" content="Os melhores recortes de cada pregação da CTF Novo Hamburgo, do melhor para o pior, para o pregador assistir e aprovar no celular.">
+<meta name="theme-color" content="#0f0e0d">
 <link rel="preconnect" href="https://fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#121110;--pn:#1c1a18;--ln:#2e2a26;--ink:#f1ece6;--mu:#a39a90;--fire:#ff5a1f;--gold:#ffb020}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--ln);background:#0c0b0a}
-h1{font:800 20px/1 Archivo,sans-serif;margin:0 12px 0 0;letter-spacing:-.01em}h1 b{color:var(--fire)}
-select,input,button{font:inherit;font-size:14px;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;min-height:36px}
-button{cursor:pointer}button:hover{border-color:var(--mu)}button.on{background:var(--fire);border-color:var(--fire);color:#160800;font-weight:600}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.tabs{display:flex;gap:4px}
-main{display:grid;grid-template-columns:320px minmax(0,1fr) 420px;overflow:hidden}
-aside,section,#tx{overflow:auto}
-aside{border-right:1px solid var(--ln)}
-.it{padding:10px 14px;border-bottom:1px solid var(--ln);cursor:pointer}
-.it:hover{background:var(--pn)}.it.sel{background:#2a1a12;box-shadow:inset 3px 0 var(--fire)}
-.it .t{font-weight:600;line-height:1.3}.it .m{font-size:12.5px;color:var(--mu);margin-top:3px}
-section{padding:16px;display:flex;flex-direction:column;gap:12px}
-#pw{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
-#pw iframe,#player{position:absolute;inset:0;width:100%;height:100%}
-#leg{position:absolute;left:6%;right:6%;bottom:9%;text-align:center;font:700 clamp(16px,2.6vw,28px)/1.2 Archivo,sans-serif;text-shadow:0 2px 8px #000,0 0 2px #000;pointer-events:none}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.info h2{font:700 22px/1.15 Archivo,sans-serif;margin:0}.info p{margin:4px 0 0;color:var(--mu)}
-#tl{position:relative;height:26px;background:var(--pn);border-radius:6px;cursor:pointer}
-#tl i{position:absolute;top:3px;bottom:3px;border-radius:3px;opacity:.85}#tl u{position:absolute;top:0;bottom:0;width:2px;background:#fff}
-#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.cd{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--c);border-radius:8px;padding:10px 12px;cursor:pointer}
-.cd:hover{border-color:var(--mu);border-left-color:var(--c)}.cd.tocando{background:#2a1a12}
-.cd .k{font-size:12px;color:var(--c);font-weight:600}.cd .t{font-weight:600;margin:3px 0;line-height:1.3}.cd .m{font-size:12.5px;color:var(--mu)}
-#tx{border-left:1px solid var(--ln);padding:8px 0}
-#tx p{margin:0;padding:4px 16px 4px 52px;position:relative;cursor:pointer;color:#cfc7be}
-#tx p:hover{background:var(--pn)}#tx p span{position:absolute;left:12px;font-size:11px;color:var(--mu);top:6px}
-#tx p.rc{color:var(--ink);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 3px 0 var(--c)}
-#tx p.ag{outline:1px solid var(--gold);background:#3a2a10;color:#fff}
-.vazio{color:var(--mu);padding:24px}
-.st{font-size:12.5px;color:var(--mu)}
-kbd{font:12px Inter;border:1px solid var(--ln);border-radius:4px;padding:1px 5px;color:var(--mu)}
-@media(max-width:1100px){main{grid-template-columns:260px minmax(0,1fr)}#tx{display:none}}
-@media(max-width:700px){body{height:auto;overflow:auto}main{display:block}aside{max-height:40vh}}
+:root{color-scheme:dark;--bg:#0f0e0d;--pn:#1b1917;--ln:#2c2926;--ink:#f4efe9;--mu:#9f968c;--fire:#ff5a1f;--ok:#2fbf71}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+button{font:inherit;color:inherit;background:var(--pn);border:1px solid var(--ln);border-radius:12px;min-height:46px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:12px 14px calc(110px + env(safe-area-inset-bottom))}
+header{margin-bottom:10px}
+header h1{font:700 19px/1.1 Inter;margin:0}header h1 small{display:block;font-weight:500;font-size:13px;color:var(--mu);margin-top:3px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--pn);border-radius:12px;padding:4px;margin-bottom:12px}
+.tabs button{border:0;background:none;min-height:40px;border-radius:9px;color:var(--mu);font-weight:600;padding:0 6px;font-size:14.5px}
+.tabs button.on{background:var(--ink);color:#111}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
+.chips button{flex:none;min-height:34px;border-radius:999px;font-size:13.5px;padding:0 13px}
+.chips button.on{background:var(--fire);border-color:var(--fire);color:#1a0800;font-weight:600}
+#palco{position:relative;width:min(100%,calc((100svh - 330px) * 9 / 16));min-width:240px;aspect-ratio:9/16;margin:0 auto;border-radius:18px;overflow:hidden;background:#000}
+#palco .yt{position:absolute;top:0;height:100%;width:316.05%;left:50%;transform:translateX(-50%)}
+#palco .yt iframe{width:100%;height:100%;border:0}
+#toque{position:absolute;inset:0;pointer-events:none}
+#palco.ativo #toque{pointer-events:auto}
+#leg{position:absolute;left:10%;right:10%;top:60%;text-align:center;font:700 17px/1.2 Lora,Georgia,serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px #000;pointer-events:none}
+#selo{position:absolute;top:10px;left:10px;font-size:12px;font-weight:600;background:rgba(0,0,0,.6);padding:4px 9px;border-radius:999px;pointer-events:none}
+#prog{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;pointer-events:none}
+#prog div{flex:1;height:4px;background:rgba(255,255,255,.28);border-radius:4px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#fff}
+#fimc,#ini{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,9,8,.93);padding:20px;text-align:center}
+#fimc.on,#ini.on{display:flex}
+#ini{background:none;pointer-events:none}
+#ini span{background:rgba(0,0,0,.65);padding:8px 14px;border-radius:999px;font-size:14px;margin-top:130px}
+#fimc p{margin:0 0 4px;color:var(--mu);font-size:14px}
+.big{min-height:50px;font-weight:700;font-size:15px;width:min(220px,90%)}
+.apr{background:var(--ok);border-color:var(--ok);color:#04150b}
+.apr.feito{background:none;color:var(--ok);border-color:var(--ok)}
+.info{margin:12px 2px 0}
+.info h2{font:700 19px/1.25 Inter;margin:0 0 4px}
+.info p{margin:0;color:var(--mu);font-size:14px}
+.acoes{display:grid;grid-template-columns:56px 1fr 1fr;gap:8px;margin-top:12px}
+.acoes .apr{font-weight:700}
+.cont{text-align:center;color:var(--mu);font-size:13px;margin-top:10px}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--pn);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{border:0;background:none;min-height:34px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--mu);padding:0 14px}
+.seg button.on{background:var(--ln);color:var(--ink)}
+.rk{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--ln);cursor:pointer}
+.rk:hover{background:var(--pn)}
+.rk b{font-size:13px;color:var(--mu);text-align:right}
+.rk .t{font-weight:600;font-size:15px;line-height:1.3}
+.rk .m{font-size:12.5px;color:var(--mu);margin-top:2px}
+.rk .n{font-weight:700;font-size:15px;text-align:center;min-width:34px;padding:4px 0;border-radius:8px;background:var(--pn)}
+.rk .n.a{background:var(--fire);color:#1a0800}
+.rk .ok{color:var(--ok);font-size:12px;font-weight:600}
+.grp{font:700 15px/1.3 Inter;margin:20px 0 2px;padding-top:4px}.grp small{display:block;color:var(--mu);font-weight:500;font-size:12.5px}
+.pr{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer}
+.pr h3{font:600 16px/1.3 Inter;margin:0 0 6px}.pr p{margin:0;color:var(--mu);font-size:13.5px}
+.pr .bar{height:6px;background:var(--ln);border-radius:6px;margin-top:10px;overflow:hidden}.pr .bar i{display:block;height:100%;background:var(--fire)}
+.boas{color:var(--mu);margin:30px 0;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(15,14,13,.96);border-top:1px solid var(--ln);padding:10px 10px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+nav .in{max-width:520px;margin:0 auto;display:flex;gap:12px;overflow-x:auto;scrollbar-width:none}
+.av{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:62px;background:none;border:0;padding:0;min-height:0;font-size:11px;color:var(--mu);line-height:1.15;text-align:center}
+.av span{width:52px;height:52px;border-radius:50%;background:var(--pn) center/cover;border:2px solid var(--ln);display:grid;place-items:center;font-weight:700;font-size:16px;color:var(--ink)}
+.av.on{color:var(--ink);font-weight:600}.av.on span{border-color:var(--fire);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fire)}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#111;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Recortes <b>CTF</b></h1>
-  <div class="tabs"><button id="tPreg" class="on">Pregações</button><button id="tFeed">Feed de recortes</button></div>
-  <select id="fP" aria-label="Pregador"><option value="">Todos os pregadores</option></select>
-  <select id="fC" aria-label="Categoria"><option value="">Todas as categorias</option></select>
-  <select id="fN" aria-label="Nota mínima"><option value="0">Qualquer nota</option><option value="8">Nota 8+</option><option value="9" selected>Nota 9+</option><option value="10">Nota 10</option></select>
-  <input id="fB" type="search" placeholder="Buscar título ou tema" aria-label="Buscar">
-  <span class="st" id="cont"></span>
-</header>
-<main>
-  <aside id="lista"><div class="vazio">Carregando…</div></aside>
-  <section>
-    <div id="pw"><div id="player"></div><div id="leg"></div></div>
-    <div class="bar">
-      <button id="bAnt" title="Recorte anterior (J)">◀ Anterior</button>
-      <button id="bTocar" title="Tocar recorte (espaço)">▶ Tocar recorte</button>
-      <button id="bProx" title="Próximo recorte (K)">Próximo ▶</button>
-      <button id="bResp" class="on" title="Pula as pausas entre frases">Sem respiração</button>
-      <button id="bSeg" class="on" title="Ao fim do recorte, toca o próximo">Em sequência</button>
-      <select id="vel" aria-label="Velocidade"><option>1</option><option>1.1</option><option selected>1.15</option><option>1.25</option><option>1.5</option></select>
-      <span class="st" id="status"></span>
+<div class="wrap">
+  <header><h1 id="nome">Recortes CTF<small>Catch The Fire Novo Hamburgo</small></h1></header>
+  <p class="boas" id="boas">Toque no seu rosto aqui embaixo para ver os melhores recortes das suas pregações.</p>
+
+  <div id="vPreg" hidden>
+    <div class="tabs"><button id="tAss" class="on">Assistir</button><button id="tRank">Ranking</button><button id="tPre">Pregações</button></div>
+
+    <div id="vAss">
+      <div class="chips" id="chips"></div>
+      <div id="palco">
+        <div class="yt"><div id="player"></div></div>
+        <div id="toque"></div>
+        <div id="leg"></div>
+        <div id="selo"></div>
+        <div id="prog"><div><i id="pb"></i></div><span id="pt">0:00</span></div>
+        <div id="ini" class="on"><span>Toque no vídeo para começar</span></div>
+        <div id="fimc"><p id="fimTxt">Fim do recorte</p><button class="big apr" id="fApr">Aprovar e publicar</button><button class="big" id="fProx">Próximo recorte</button><button class="big" id="fDeNovo" style="background:none">Ver de novo</button></div>
+      </div>
+      <div class="info"><h2 id="tit"></h2><p id="sub"></p></div>
+      <div class="acoes"><button id="bAnt" aria-label="Recorte anterior">◀</button><button id="bApr" class="apr">Aprovar</button><button id="bProx">Próximo ▶</button></div>
+      <div class="cont" id="cont"></div>
     </div>
-    <div id="tl" title="Linha do tempo: recortes coloridos por categoria"></div>
-    <div class="info" id="info"></div>
-    <div id="cards"></div>
-    <div class="st"><kbd>espaço</kbd> tocar/pausar · <kbd>J</kbd> anterior · <kbd>K</kbd> próximo · clique numa frase para ir até ela</div>
-  </section>
-  <div id="tx"></div>
-</main>
+
+    <div id="vRank" hidden>
+      <div class="seg"><button id="sGer" class="on">Geral</button><button id="sPor">Por pregação</button></div>
+      <div id="rank"></div>
+    </div>
+
+    <div id="vPre" hidden></div>
+  </div>
+</div>
+<nav aria-label="Pregadores"><div class="in" id="avs"></div></nav>
+<div class="toast" id="toast"></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 {
-const COR={"Engraçado":"#ffd23f","Frase de impacto":"#ff5a1f","Exortação":"#ff3d6e","Profundo":"#8d7bff","Ensino":"#3fb6ff","História":"#46d39a","Encorajamento":"#b6e35a"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const mmss=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const dt=d=>d?d.split("-").reverse().join("/"):"";
-let pulos=0,ganho=0,IND=[],FEED=[],modo="preg",V=null,fila=[],pos=-1,player,pronto=false,tocando=null,ultimoSeek=0;
-const cache={};
-const resp=()=>$("bResp").classList.contains("on");
-const seq=()=>$("bSeg").classList.contains("on");
+const ini2=n=>n.split(/\s+/).filter(w=>w.length>2||/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const CATS=["Todas","Frase de impacto","Exortação","Engraçado","História","Encorajamento","Profundo","Ensino"];
+let CFG=null,P=null,lista=[],pos=0,cat="Todas",soPreg=null,porPreg=false,player=null,apiOk=!!(window.YT&&YT.loaded),jaTocou=false,atual=null,palavras={},fim=false;
+const aprov=new Set(JSON.parse((()=>{try{return localStorage.getItem("ctf-aprov")}catch(e){return null}})()||"[]"));
+const salvarAprov=()=>{try{localStorage.setItem("ctf-aprov",JSON.stringify([...aprov]))}catch(e){}};
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200);}
 
-async function carregar(id){ if(!cache[id]) cache[id]=fetch("dados/v/"+id+".json").then(r=>r.json()); return cache[id]; }
-
-function filtros(){return{p:$("fP").value,c:$("fC").value,n:+$("fN").value,b:$("fB").value.trim().toLowerCase()}}
-
-function renderLista(){
-  const f=filtros(); let h="";
-  if(modo==="preg"){
-    const ls=IND.filter(x=>(!f.p||x.pregador===f.p)&&(!f.c||x.cats.includes(f.c))&&x.top>=f.n&&(!f.b||x.titulo.toLowerCase().includes(f.b)));
-    $("cont").textContent=ls.length+" pregações";
-    h=ls.slice(0,400).map(x=>`<div class="it${V&&V.id===x.id?" sel":""}" data-id="${esc(x.id)}"><div class="t">${esc(x.titulo)}</div><div class="m">${esc(x.pregador)} · ${dt(x.data)} · ${x.views??"–"} views · ${x.n} recortes</div></div>`).join("");
-  }else{
-    fila=FEED.filter(x=>(!f.p||x.p===f.p)&&(!f.c||x.cat===f.c)&&(x.nota||0)>=f.n&&(!f.b||(x.t||"").toLowerCase().includes(f.b)));
-    $("cont").textContent=fila.length+" recortes · "+Math.round(fila.reduce((a,x)=>a+x.dl,0)/60)+" min sem pausas";
-    h=fila.slice(0,500).map((x,i)=>`<div class="it${i===pos?" sel":""}" data-i="${i}"><div class="t" style="color:${COR[x.cat]}">${esc(x.t)}</div><div class="m">${esc(x.cat)} · nota ${x.nota} · ${esc(x.p)} · ${dt(x.d)} · ${Math.round(x.dl)}s</div></div>`).join("");
-  }
-  $("lista").innerHTML=h||'<div class="vazio">Nada com esses filtros.</div>';
+async function iniciar(){
+  CFG=await fetch("dados/pregadores.json").then(r=>r.json());
+  $("avs").innerHTML=CFG.pregadores.map(p=>`<button class="av" data-s="${esc(p.slug)}" title="${esc(p.nome)}"><span ${p.foto?`style="background-image:url('${esc(p.foto)}')"`:""}>${p.foto?"":esc(ini2(p.nome))}</span>${esc(p.nome.split(" ")[0])}</button>`).join("");
+  rota();
 }
-
-async function abrir(id,autoIdx){
-  V=await carregar(id);
-  if(modo==="preg"){ const f=filtros(); fila=V.recortes.map(r=>({...r,id})).filter(r=>(!f.c||r.cat===f.c)&&(r.nota||0)>=f.n); if(!fila.length) fila=V.recortes.map(r=>({...r,id})); pos=-1; }
-  $("info").innerHTML=`<h2>${esc(V.titulo.split(" // ")[0])}</h2><p>${esc(V.pregador)} · ${dt(V.data)} · <a href="https://youtu.be/${esc(V.id)}" style="color:var(--gold)">abrir no YouTube</a></p><p>${esc(V.tema||"")}</p>`;
-  $("tx").innerHTML=V.frases.map((f,i)=>`<p data-i="${i}"><span>${mmss(f[0])}</span>${esc(f[2])}</p>`).join("");
-  for(const r of V.recortes) for(let i=r.a;i<=r.b;i++){const p=$("tx").children[i]; if(p){p.classList.add("rc");p.style.setProperty("--c",COR[r.cat]);}}
-  const tot=V.frases.at(-1)[1]||1;
-  $("tl").innerHTML=V.recortes.map(r=>`<i style="left:${100*r.ini/tot}%;width:${Math.max(.4,100*(r.fim-r.ini)/tot)}%;background:${COR[r.cat]}" title="${esc(r.cat+" · "+r.titulo)}"></i>`).join("")+'<u id="cur"></u>';
-  renderCards(); renderLista();
-  if(player&&pronto){ if(player.getVideoData().video_id!==id) player.cueVideoById(id); }
-  if(autoIdx!=null) tocar(autoIdx);
+async function rota(){
+  const s=location.hash.slice(1);
+  const p=CFG.pregadores.find(x=>x.slug===s);
+  for(const b of document.querySelectorAll(".av")) b.classList.toggle("on",b.dataset.s===s);
+  if(!p){ $("boas").hidden=false;$("vPreg").hidden=true;$("nome").innerHTML='Recortes CTF<small>Catch The Fire Novo Hamburgo</small>'; player?.pauseVideo?.(); return; }
+  document.querySelector(".av.on")?.scrollIntoView({inline:"center",block:"nearest"});
+  $("boas").hidden=true;$("vPreg").hidden=false;
+  $("nome").innerHTML=`${esc(p.nome)}<small>${p.rec} recortes de ${p.preg} pregações · CTF NH</small>`;
+  P=await fetch("dados/p/"+p.slug+".json").then(r=>r.json());
+  P.recortes.forEach((r,i)=>r.rank=i+1);
+  cat="Todas";soPreg=null;montarChips();filtrar(0);renderRank();renderPregacoes();aba("ass");
 }
-
-function renderCards(){
-  if(!V) return;
-  const lista=modo==="preg"?fila:V.recortes.map(r=>({...r,id:V.id}));
-  $("cards").innerHTML=lista.map((r,i)=>`<div class="cd${tocando&&tocando.ini===r.ini&&tocando.id===V.id?" tocando":""}" style="--c:${COR[r.cat]}" data-ini="${r.ini}"><div class="k">${esc(r.cat)} · nota ${r.nota} · ${mmss(r.ini)}</div><div class="t">${esc(r.titulo)}</div><div class="m">${Math.round(r.fim-r.ini)}s → ${Math.round(r.dur_limpa)}s sem pausas</div></div>`).join("");
+function montarChips(){
+  const tem=new Set(P.recortes.map(r=>r.c));
+  $("chips").innerHTML=(soPreg?`<button class="on" data-x="1">✕ ${esc(P.pregacoes.find(p=>p.v===soPreg)?.t||"Pregação")}</button>`:"")+
+    CATS.filter(c=>c==="Todas"||tem.has(c)).map(c=>`<button data-c="${esc(c)}" class="${c===cat&&!soPreg?"on":""}">${esc(c)}</button>`).join("");
 }
-
-async function tocar(i){
-  if(!fila.length) return;
-  pos=(i+fila.length)%fila.length;
-  let r=fila[pos];
-  if(modo==="feed"){ if(!V||V.id!==r.id){ await abrir(r.id); } r=V.recortes.find(x=>Math.abs(x.ini-r.ini)<.01)||r; r={...r,id:V.id}; }
-  pulos=0;ganho=0;tocando={...r,segs:r.falas&&r.falas.length?r.falas:[[r.ini,r.fim]]};
-  renderCards(); renderLista();
-  const sel=document.querySelector(".it.sel"); if(sel&&modo==="feed") sel.scrollIntoView({block:"nearest"});
-  $("tx").children[r.a]?.scrollIntoView({block:"center",behavior:"smooth"});
-  if(!pronto) return;
-  const ini=tocando.segs[0][0];
-  if(player.getVideoData().video_id!==r.id) player.loadVideoById({videoId:r.id,startSeconds:ini});
-  else { player.seekTo(ini,true); player.playVideo(); }
-  if(location.search.includes("mudo")) player.mute();
-  player.setPlaybackRate(+$("vel").value);
-  $("status").textContent=`${tocando.cat} · ${Math.round(tocando.fim-tocando.ini)}s → ${Math.round(tocando.dur_limpa||0)}s`;
+function filtrar(i){
+  lista=P.recortes.filter(r=>(!soPreg||r.v===soPreg)&&(cat==="Todas"||r.c===cat));
+  pos=Math.min(i||0,Math.max(0,lista.length-1));
+  mostrar(false);
 }
-
-function tick(){
-  if(!pronto||!player.getCurrentTime) return;
-  const t=player.getCurrentTime();
-  if(V){ const tot=V.frases.at(-1)[1]||1; const c=$("cur"); if(c) c.style.left=(100*t/tot)+"%";
-    const fr=V.frases; let lo=0,hi=fr.length-1,k=-1; while(lo<=hi){const m=(lo+hi)>>1; if(fr[m][0]<=t){k=m;lo=m+1}else hi=m-1}
-    const ag=document.querySelector("#tx p.ag"); const novo=$("tx").children[k];
-    if(ag!==novo){ ag?.classList.remove("ag"); novo?.classList.add("ag"); }
-    $("leg").textContent=tocando&&k>=0&&t>=tocando.ini-1&&t<=tocando.fim+1?fr[k][2]:"";
-  }
-  if(!tocando||player.getPlayerState()!==1) return;
-  const s=tocando.segs;
-  if(t>=tocando.fim-0.05){ player.pauseVideo(); const fim=tocando; tocando=null; renderCards(); if(seq()) setTimeout(()=>tocar(pos+1),350); return; }
-  if(resp()&&performance.now()-ultimoSeek>250){
-    const j=s.findIndex(g=>t<g[1]);
-    if(j>0&&t<s[j][0]-0.05&&t>=s[j-1][1]-0.02){ ganho+=s[j][0]-t; pulos++; player.seekTo(s[j][0],true); ultimoSeek=performance.now(); $("status").textContent=`${tocando.cat} · ${Math.round(tocando.fim-tocando.ini)}s → ${Math.round(tocando.dur_limpa||0)}s · ${pulos} pausas puladas (${ganho.toFixed(1)}s)`; }
-    else if(j===-1){ /* passou do último trecho */ }
-    else if(j===0&&t<s[0][0]-0.3){ player.seekTo(s[0][0],true); ultimoSeek=performance.now(); }
-  }
+function selo(r){return `${r.c} · nota ${r.n}`+(r.s==="Publicado"?" · publicado":r.s==="Aprovado"?" · aprovado":r.s==="Renderizar"?" · na fila":"");}
+async function mostrar(tocar){
+  const r=lista[pos]; fim=false; $("fimc").classList.remove("on");
+  if(!r){ atual=null;$("tit").textContent="Nenhum recorte com esse filtro";$("sub").textContent="";$("cont").textContent="";return; }
+  atual={...r,w:[],f:[[r.i,r.e]]};
+  $("tit").textContent=r.t; $("sub").textContent=`${r.pt} · ${dt(r.d)}`;
+  $("selo").textContent=selo(r); $("cont").textContent=`${pos+1} de ${lista.length} · do melhor para o pior`;
+  $("leg").textContent=""; $("pb").style.width="0"; $("pt").textContent="0:00 / "+mmss(r.dl);
+  pintarAprov();
+  if(!palavras[r.v]) palavras[r.v]=fetch("dados/v/"+r.v+".json").then(x=>x.json()).catch(()=>({}));
+  const pv=await palavras[r.v]; if(lista[pos]!==r) return;
+  const d=pv[r.k]||{w:[],f:[[r.i,r.e]]};
+  atual={...r,w:blocos(d.w),f:d.f.length?d.f:[[r.i,r.e]]};
+  if(!player) return criarPlayer();
+  const ini=atual.f[0][0];
+  if(tocar||jaTocou) player.loadVideoById({videoId:r.v,startSeconds:ini}); else player.cueVideoById({videoId:r.v,startSeconds:ini});
 }
-
-let apiOk=false,dadosOk=false;
-function criarPlayer(){ if(!apiOk||!dadosOk||player) return;
-  player=new YT.Player("player",{videoId:(V&&V.id)||IND[0]?.id,playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:0},
-    events:{onReady:()=>{pronto=true;if(location.search.includes("mudo")) player.mute();setInterval(tick,40);}}});
+function blocos(ws){ // até 3 palavras por legenda, quebrando na pontuação
+  const out=[];let b=[];
+  ws.forEach((w,i)=>{b.push(w);const p=/[.?!,;:]$/.test(w[1]);if(b.length>=3||(p&&b.length>=1&&i<ws.length-1&&b.length>=2)||i===ws.length-1){out.push([b[0][0],b.map(x=>x[1]).join(" ")]);b=[];}});
+  return out;
+}
+function pintarAprov(){
+  const ok=atual&&aprov.has(atual.k);
+  for(const b of [$("bApr"),$("fApr")]) b.classList.toggle("feito",ok);
+  $("bApr").textContent=ok?"✓ Aprovado":"Aprovar"; $("fApr").textContent=ok?"✓ Aprovado (desfazer)":"Aprovar e publicar";
+}
+async function enviar(k,acao){
+  const f=CFG.form; const body={["field_"+f.f_chave]:k,["field_"+f.f_acao]:f.acao_ids[acao],["field_"+f.f_pregador]:P.nome};
+  const r=await fetch(`https://database.archanjo.co/api/database/views/form/${f.slug}/submit/`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!r.ok) throw new Error(r.status);
+}
+async function alternarAprov(){
+  if(!atual) return; const ja=aprov.has(atual.k);
+  try{ await enviar(atual.k,ja?"desfazer":"aprovar"); }catch(e){ toast("Não consegui enviar. Tente de novo."); return; }
+  if(ja){aprov.delete(atual.k);toast("Aprovação desfeita");} else {aprov.add(atual.k);toast("Aprovado: será recortado e publicado");}
+  salvarAprov(); pintarAprov(); renderRank();
+}
+function criarPlayer(){
+  if(player||!apiOk||!atual) return;
+  player=new YT.Player("player",{videoId:atual.v,playerVars:{controls:0,disablekb:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,fs:0,cc_load_policy:0,start:Math.floor(atual.f[0][0])},
+    events:{onReady:()=>{ if(location.search.includes("mudo")) player.mute(); player.cueVideoById({videoId:atual.v,startSeconds:atual.f[0][0]}); setInterval(tick,40); },
+            onStateChange:e=>{ if(e.data===1){ if(!jaTocou){jaTocou=true;$("palco").classList.add("ativo");$("ini").classList.remove("on");} if(location.search.includes("mudo")) player.mute(); } }}});
 }
 window.onYouTubeIframeAPIReady=()=>{apiOk=true;criarPlayer();};
-if(window.YT&&YT.loaded) apiOk=true;
+function tick(){
+  if(!atual||!player?.getCurrentTime||fim) return;
+  const t=player.getCurrentTime(), st=player.getPlayerState(), f=atual.f;
+  if(st===1){
+    const j=f.findIndex(g=>t<g[1]-0.02);
+    if(j===-1||t>=atual.e-0.05){ terminar(); return; }
+    if(t<f[j][0]-0.06) player.seekTo(f[j][0],true);
+  }
+  let feito=0; for(const [a,b] of f){ if(t>=b) feito+=b-a; else { if(t>a) feito+=t-a; break; } }
+  $("pb").style.width=Math.min(100,100*feito/(atual.dl||1))+"%"; $("pt").textContent=mmss(feito)+" / "+mmss(atual.dl);
+  let txt=""; for(const b of atual.w){ if(b[0]<=t+0.05) txt=b[1]; else break; } $("leg").textContent=t>=atual.i-0.2?txt:"";
+}
+function terminar(){ fim=true; player.pauseVideo(); $("fimTxt").textContent=`Fim do recorte · ${pos+1} de ${lista.length}`; $("fimc").classList.add("on"); }
+function prox(d){ if(!lista.length) return; pos=(pos+d+lista.length)%lista.length; mostrar(true); }
+const linha=r=>`<div class="rk" data-k="${esc(r.k)}"><b>${r.rank}</b><div><div class="t">${esc(r.t)}</div><div class="m">${esc(r.c)} · ${mmss(r.dl)}${porPreg?"":" · "+esc(r.pt)}${aprov.has(r.k)||r.s==="Aprovado"||r.s==="Publicado"?' · <span class="ok">✓ '+(r.s==="Publicado"?"publicado":"aprovado")+"</span>":""}</div></div><div class="n${r.n>=9?" a":""}">${r.n}</div></div>`;
+function renderRank(){
+  if(!P) return;
+  $("sGer").classList.toggle("on",!porPreg); $("sPor").classList.toggle("on",porPreg);
+  if(!porPreg){ $("rank").innerHTML=P.recortes.map(linha).join(""); return; }
+  const g={}; P.recortes.forEach(r=>(g[r.v]=g[r.v]||[]).push(r));
+  $("rank").innerHTML=P.pregacoes.filter(p=>g[p.v]).map(p=>`<div class="grp">${esc(p.t)}<small>${dt(p.d)} · ${p.views??"–"} views · ${p.n9} recortes fortes de ${p.n}</small></div>`+g[p.v].map(linha).join("")).join("");
+}
+function renderPregacoes(){
+  const max=Math.max(1,...P.pregacoes.map(p=>p.n));
+  $("vPre").innerHTML=`<p style="color:var(--mu);margin:0 0 12px;font-size:14px">Das que mais renderam recortes fortes (nota 9 ou 10) para as que menos renderam. Toque para assistir os recortes da pregação.</p>`+
+    P.pregacoes.map(p=>`<div class="pr" data-v="${esc(p.v)}"><h3>${esc(p.t)}</h3><p>${dt(p.d)} · ${p.views??"–"} views · ${p.dur} min</p><p><b style="color:var(--ink)">${p.n9}</b> recortes fortes de ${p.n}</p><div class="bar"><i style="width:${100*p.n/max}%"></i></div></div>`).join("");
+}
+function aba(q){
+  for(const [b,v,k] of [["tAss","vAss","ass"],["tRank","vRank","rank"],["tPre","vPre","pre"]]){ $(b).classList.toggle("on",q===k); $(v).hidden=q!==k; }
+  if(q!=="ass") player?.pauseVideo?.();
+}
+function abrirRecorte(k){
+  soPreg=null; cat="Todas"; montarChips(); lista=P.recortes; pos=Math.max(0,lista.findIndex(r=>r.k===k)); aba("ass"); window.scrollTo({top:0}); mostrar(jaTocou);
+}
 
-$("lista").onclick=e=>{const it=e.target.closest(".it"); if(!it) return; if(modo==="preg") abrir(it.dataset.id); else tocar(+it.dataset.i);};
-$("cards").onclick=e=>{const c=e.target.closest(".cd"); if(!c) return; const ini=+c.dataset.ini;
-  if(modo==="feed"){ fila=V.recortes.map(r=>({...r,id:V.id})); modo="preg"; $("tPreg").classList.add("on"); $("tFeed").classList.remove("on"); }
-  tocar(fila.findIndex(r=>r.ini===ini));};
-$("tx").onclick=e=>{const p=e.target.closest("p"); if(!p||!pronto) return; tocando=null; renderCards(); player.seekTo(V.frases[+p.dataset.i][0],true); player.playVideo();};
-$("tl").onclick=e=>{if(!V||!pronto) return; const b=$("tl").getBoundingClientRect(); tocando=null; player.seekTo((e.clientX-b.left)/b.width*V.frases.at(-1)[1],true); player.playVideo();};
-$("bTocar").onclick=()=>{ if(tocando&&pronto&&player.getPlayerState()===1){player.pauseVideo();return;} if(tocando&&pronto){player.playVideo();return;} tocar(pos<0?0:pos); };
-$("bAnt").onclick=()=>tocar(pos-1); $("bProx").onclick=()=>tocar(pos+1);
-for(const b of ["bResp","bSeg"]) $(b).onclick=()=>$(b).classList.toggle("on");
-$("vel").onchange=()=>pronto&&player.setPlaybackRate(+$("vel").value);
-for(const id of ["fP","fC","fN","fB"]) $(id).addEventListener("input",()=>{pos=-1;renderLista(); if(V&&modo==="preg") abrir(V.id);});
-$("tPreg").onclick=()=>{modo="preg";$("tPreg").classList.add("on");$("tFeed").classList.remove("on");pos=-1;renderLista(); if(V) abrir(V.id);};
-$("tFeed").onclick=()=>{modo="feed";$("tFeed").classList.add("on");$("tPreg").classList.remove("on");pos=-1;renderLista();};
-document.addEventListener("keydown",e=>{ if(e.target.matches("input,select")) return;
-  if(e.key===" "){e.preventDefault();$("bTocar").click();} if(e.key==="j") tocar(pos-1); if(e.key==="k") tocar(pos+1);});
-
-Promise.all([fetch("dados/indice.json").then(r=>r.json()),fetch("dados/feed.json").then(r=>r.json())]).then(([i,f])=>{
-  IND=i; FEED=f.sort((a,b)=>(b.nota||0)-(a.nota||0)||(b.d||"").localeCompare(a.d||""));
-  const pc={}; IND.forEach(x=>pc[x.pregador]=(pc[x.pregador]||0)+1);
-  $("fP").innerHTML+=Object.entries(pc).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<option value="${esc(p)}">${esc(p)} (${n})</option>`).join("");
-  $("fC").innerHTML+=Object.keys(COR).map(c=>`<option>${esc(c)}</option>`).join("");
-  renderLista(); dadosOk=true; criarPlayer(); if(IND[0]) abrir(IND[0].id);
-});
+$("avs").onclick=e=>{const b=e.target.closest(".av"); if(b) location.hash=b.dataset.s;};
+window.addEventListener("hashchange",rota);
+$("chips").onclick=e=>{const b=e.target.closest("button"); if(!b) return; if(!b.dataset.x) cat=b.dataset.c; soPreg=null; montarChips(); filtrar(0); };
+$("tAss").onclick=()=>aba("ass"); $("tRank").onclick=()=>aba("rank"); $("tPre").onclick=()=>aba("pre");
+$("sGer").onclick=()=>{porPreg=false;renderRank();}; $("sPor").onclick=()=>{porPreg=true;renderRank();};
+$("rank").onclick=e=>{const c=e.target.closest(".rk"); if(c) abrirRecorte(c.dataset.k);};
+$("vPre").onclick=e=>{const c=e.target.closest(".pr"); if(!c) return; soPreg=c.dataset.v; cat="Todas"; montarChips(); aba("ass"); filtrar(0); window.scrollTo({top:0});};
+$("toque").onclick=()=>{ if(!player) return; if(player.getPlayerState()===1) player.pauseVideo(); else player.playVideo(); };
+$("bProx").onclick=()=>prox(1); $("bAnt").onclick=()=>prox(-1); $("fProx").onclick=()=>prox(1);
+$("fDeNovo").onclick=()=>mostrar(true);
+$("bApr").onclick=alternarAprov; $("fApr").onclick=alternarAprov;
+document.addEventListener("keydown",e=>{ if(e.target.matches("input")) return; if(e.key==="ArrowRight") prox(1); if(e.key==="ArrowLeft") prox(-1); if(e.key===" "&&jaTocou){e.preventDefault();$("toque").click();} });
+iniciar();
 }
 </script>
 </body>
