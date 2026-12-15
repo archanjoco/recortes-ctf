@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recortes CTF</title>
+<meta name="description" content="Recortes sugeridos das pregações da CTF Novo Hamburgo, tocados direto do YouTube sobre a transcrição.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121110;--pn:#1c1a18;--ln:#2e2a26;--ink:#f1ece6;--mu:#a39a90;--fire:#ff5a1f;--gold:#ffb020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--ln);background:#0c0b0a}
+h1{font:800 20px/1 Archivo,sans-serif;margin:0 12px 0 0;letter-spacing:-.01em}h1 b{color:var(--fire)}
+select,input,button{font:inherit;font-size:14px;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;min-height:36px}
+button{cursor:pointer}button:hover{border-color:var(--mu)}button.on{background:var(--fire);border-color:var(--fire);color:#160800;font-weight:600}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tabs{display:flex;gap:4px}
+main{display:grid;grid-template-columns:320px minmax(0,1fr) 420px;overflow:hidden}
+aside,section,#tx{overflow:auto}
+aside{border-right:1px solid var(--ln)}
+.it{padding:10px 14px;border-bottom:1px solid var(--ln);cursor:pointer}
+.it:hover{background:var(--pn)}.it.sel{background:#2a1a12;box-shadow:inset 3px 0 var(--fire)}
+.it .t{font-weight:600;line-height:1.3}.it .m{font-size:12.5px;color:var(--mu);margin-top:3px}
+section{padding:16px;display:flex;flex-direction:column;gap:12px}
+#pw{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+#pw iframe,#player{position:absolute;inset:0;width:100%;height:100%}
+#leg{position:absolute;left:6%;right:6%;bottom:9%;text-align:center;font:700 clamp(16px,2.6vw,28px)/1.2 Archivo,sans-serif;text-shadow:0 2px 8px #000,0 0 2px #000;pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.info h2{font:700 22px/1.15 Archivo,sans-serif;margin:0}.info p{margin:4px 0 0;color:var(--mu)}
+#tl{position:relative;height:26px;background:var(--pn);border-radius:6px;cursor:pointer}
+#tl i{position:absolute;top:3px;bottom:3px;border-radius:3px;opacity:.85}#tl u{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.cd{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--c);border-radius:8px;padding:10px 12px;cursor:pointer}
+.cd:hover{border-color:var(--mu);border-left-color:var(--c)}.cd.tocando{background:#2a1a12}
+.cd .k{font-size:12px;color:var(--c);font-weight:600}.cd .t{font-weight:600;margin:3px 0;line-height:1.3}.cd .m{font-size:12.5px;color:var(--mu)}
+#tx{border-left:1px solid var(--ln);padding:8px 0}
+#tx p{margin:0;padding:4px 16px 4px 52px;position:relative;cursor:pointer;color:#cfc7be}
+#tx p:hover{background:var(--pn)}#tx p span{position:absolute;left:12px;font-size:11px;color:var(--mu);top:6px}
+#tx p.rc{color:var(--ink);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 3px 0 var(--c)}
+#tx p.ag{outline:1px solid var(--gold);background:#3a2a10;color:#fff}
+.vazio{color:var(--mu);padding:24px}
+.st{font-size:12.5px;color:var(--mu)}
+kbd{font:12px Inter;border:1px solid var(--ln);border-radius:4px;padding:1px 5px;color:var(--mu)}
+@media(max-width:1100px){main{grid-template-columns:260px minmax(0,1fr)}#tx{display:none}}
+@media(max-width:700px){body{height:auto;overflow:auto}main{display:block}aside{max-height:40vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Recortes <b>CTF</b></h1>
+  <div class="tabs"><button id="tPreg" class="on">Pregações</button><button id="tFeed">Feed de recortes</button></div>
+  <select id="fP" aria-label="Pregador"><option value="">Todos os pregadores</option></select>
+  <select id="fC" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+  <select id="fN" aria-label="Nota mínima"><option value="0">Qualquer nota</option><option value="8">Nota 8+</option><option value="9" selected>Nota 9+</option><option value="10">Nota 10</option></select>
+  <input id="fB" type="search" placeholder="Buscar título ou tema" aria-label="Buscar">
+  <span class="st" id="cont"></span>
+</header>
+<main>
+  <aside id="lista"><div class="vazio">Carregando…</div></aside>
+  <section>
+    <div id="pw"><div id="player"></div><div id="leg"></div></div>
+    <div class="bar">
+      <button id="bAnt" title="Recorte anterior (J)">◀ Anterior</button>
+      <button id="bTocar" title="Tocar recorte (espaço)">▶ Tocar recorte</button>
+      <button id="bProx" title="Próximo recorte (K)">Próximo ▶</button>
+      <button id="bResp" class="on" title="Pula as pausas entre frases">Sem respiração</button>
+      <button id="bSeg" class="on" title="Ao fim do recorte, toca o próximo">Em sequência</button>
+      <select id="vel" aria-label="Velocidade"><option>1</option><option>1.1</option><option selected>1.15</option><option>1.25</option><option>1.5</option></select>
+      <span class="st" id="status"></span>
+    </div>
+    <div id="tl" title="Linha do tempo: recortes coloridos por categoria"></div>
+    <div class="info" id="info"></div>
+    <div id="cards"></div>
+    <div class="st"><kbd>espaço</kbd> tocar/pausar · <kbd>J</kbd> anterior · <kbd>K</kbd> próximo · clique numa frase para ir até ela</div>
+  </section>
+  <div id="tx"></div>
+</main>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+{
+const COR={"Engraçado":"#ffd23f","Frase de impacto":"#ff5a1f","Exortação":"#ff3d6e","Profundo":"#8d7bff","Ensino":"#3fb6ff","História":"#46d39a","Encorajamento":"#b6e35a"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mmss=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const dt=d=>d?d.split("-").reverse().join("/"):"";
+let pulos=0,ganho=0,IND=[],FEED=[],modo="preg",V=null,fila=[],pos=-1,player,pronto=false,tocando=null,ultimoSeek=0;
+const cache={};
+const resp=()=>$("bResp").classList.contains("on");
+const seq=()=>$("bSeg").classList.contains("on");
+
+async function carregar(id){ if(!cache[id]) cache[id]=fetch("dados/v/"+id+".json").then(r=>r.json()); return cache[id]; }
+
+function filtros(){return{p:$("fP").value,c:$("fC").value,n:+$("fN").value,b:$("fB").value.trim().toLowerCase()}}
+
+function renderLista(){
+  const f=filtros(); let h="";
+  if(modo==="preg"){
+    const ls=IND.filter(x=>(!f.p||x.pregador===f.p)&&(!f.c||x.cats.includes(f.c))&&x.top>=f.n&&(!f.b||x.titulo.toLowerCase().includes(f.b)));
+    $("cont").textContent=ls.length+" pregações";
+    h=ls.slice(0,400).map(x=>`<div class="it${V&&V.id===x.id?" sel":""}" data-id="${esc(x.id)}"><div class="t">${esc(x.titulo)}</div><div class="m">${esc(x.pregador)} · ${dt(x.data)} · ${x.views??"–"} views · ${x.n} recortes</div></div>`).join("");
+  }else{
+    fila=FEED.filter(x=>(!f.p||x.p===f.p)&&(!f.c||x.cat===f.c)&&(x.nota||0)>=f.n&&(!f.b||(x.t||"").toLowerCase().includes(f.b)));
+    $("cont").textContent=fila.length+" recortes · "+Math.round(fila.reduce((a,x)=>a+x.dl,0)/60)+" min sem pausas";
+    h=fila.slice(0,500).map((x,i)=>`<div class="it${i===pos?" sel":""}" data-i="${i}"><div class="t" style="color:${COR[x.cat]}">${esc(x.t)}</div><div class="m">${esc(x.cat)} · nota ${x.nota} · ${esc(x.p)} · ${dt(x.d)} · ${Math.round(x.dl)}s</div></div>`).join("");
+  }
+  $("lista").innerHTML=h||'<div class="vazio">Nada com esses filtros.</div>';
+}
+
+async function abrir(id,autoIdx){
+  V=await carregar(id);
+  if(modo==="preg"){ const f=filtros(); fila=V.recortes.map(r=>({...r,id})).filter(r=>(!f.c||r.cat===f.c)&&(r.nota||0)>=f.n); if(!fila.length) fila=V.recortes.map(r=>({...r,id})); pos=-1; }
+  $("info").innerHTML=`<h2>${esc(V.titulo.split(" // ")[0])}</h2><p>${esc(V.pregador)} · ${dt(V.data)} · <a href="https://youtu.be/${esc(V.id)}" style="color:var(--gold)">abrir no YouTube</a></p><p>${esc(V.tema||"")}</p>`;
+  $("tx").innerHTML=V.frases.map((f,i)=>`<p data-i="${i}"><span>${mmss(f[0])}</span>${esc(f[2])}</p>`).join("");
+  for(const r of V.recortes) for(let i=r.a;i<=r.b;i++){const p=$("tx").children[i]; if(p){p.classList.add("rc");p.style.setProperty("--c",COR[r.cat]);}}
+  const tot=V.frases.at(-1)[1]||1;
+  $("tl").innerHTML=V.recortes.map(r=>`<i style="left:${100*r.ini/tot}%;width:${Math.max(.4,100*(r.fim-r.ini)/tot)}%;background:${COR[r.cat]}" title="${esc(r.cat+" · "+r.titulo)}"></i>`).join("")+'<u id="cur"></u>';
+  renderCards(); renderLista();
+  if(player&&pronto){ if(player.getVideoData().video_id!==id) player.cueVideoById(id); }
+  if(autoIdx!=null) tocar(autoIdx);
+}
+
+function renderCards(){
+  if(!V) return;
+  const lista=modo==="preg"?fila:V.recortes.map(r=>({...r,id:V.id}));
+  $("cards").innerHTML=lista.map((r,i)=>`<div class="cd${tocando&&tocando.ini===r.ini&&tocando.id===V.id?" tocando":""}" style="--c:${COR[r.cat]}" data-ini="${r.ini}"><div class="k">${esc(r.cat)} · nota ${r.nota} · ${mmss(r.ini)}</div><div class="t">${esc(r.titulo)}</div><div class="m">${Math.round(r.fim-r.ini)}s → ${Math.round(r.dur_limpa)}s sem pausas</div></div>`).join("");
+}
+
+async function tocar(i){
+  if(!fila.length) return;
+  pos=(i+fila.length)%fila.length;
+  let r=fila[pos];
+  if(modo==="feed"){ if(!V||V.id!==r.id){ await abrir(r.id); } r=V.recortes.find(x=>Math.abs(x.ini-r.ini)<.01)||r; r={...r,id:V.id}; }
+  pulos=0;ganho=0;tocando={...r,segs:r.falas&&r.falas.length?r.falas:[[r.ini,r.fim]]};
+  renderCards(); renderLista();
+  const sel=document.querySelector(".it.sel"); if(sel&&modo==="feed") sel.scrollIntoView({block:"nearest"});
+  $("tx").children[r.a]?.scrollIntoView({block:"center",behavior:"smooth"});
+  if(!pronto) return;
+  const ini=tocando.segs[0][0];
+  if(player.getVideoData().video_id!==r.id) player.loadVideoById({videoId:r.id,startSeconds:ini});
+  else { player.seekTo(ini,true); player.playVideo(); }
+  if(location.search.includes("mudo")) player.mute();
+  player.setPlaybackRate(+$("vel").value);
+  $("status").textContent=`${tocando.cat} · ${Math.round(tocando.fim-tocando.ini)}s → ${Math.round(tocando.dur_limpa||0)}s`;
+}
+
+function tick(){
+  if(!pronto||!player.getCurrentTime) return;
+  const t=player.getCurrentTime();
+  if(V){ const tot=V.frases.at(-1)[1]||1; const c=$("cur"); if(c) c.style.left=(100*t/tot)+"%";
+    const fr=V.frases; let lo=0,hi=fr.length-1,k=-1; while(lo<=hi){const m=(lo+hi)>>1; if(fr[m][0]<=t){k=m;lo=m+1}else hi=m-1}
+    const ag=document.querySelector("#tx p.ag"); const novo=$("tx").children[k];
+    if(ag!==novo){ ag?.classList.remove("ag"); novo?.classList.add("ag"); }
+    $("leg").textContent=tocando&&k>=0&&t>=tocando.ini-1&&t<=tocando.fim+1?fr[k][2]:"";
+  }
+  if(!tocando||player.getPlayerState()!==1) return;
+  const s=tocando.segs;
+  if(t>=tocando.fim-0.05){ player.pauseVideo(); const fim=tocando; tocando=null; renderCards(); if(seq()) setTimeout(()=>tocar(pos+1),350); return; }
+  if(resp()&&performance.now()-ultimoSeek>250){
+    const j=s.findIndex(g=>t<g[1]);
+    if(j>0&&t<s[j][0]-0.05&&t>=s[j-1][1]-0.02){ ganho+=s[j][0]-t; pulos++; player.seekTo(s[j][0],true); ultimoSeek=performance.now(); $("status").textContent=`${tocando.cat} · ${Math.round(tocando.fim-tocando.ini)}s → ${Math.round(tocando.dur_limpa||0)}s · ${pulos} pausas puladas (${ganho.toFixed(1)}s)`; }
+    else if(j===-1){ /* passou do último trecho */ }
+    else if(j===0&&t<s[0][0]-0.3){ player.seekTo(s[0][0],true); ultimoSeek=performance.now(); }
+  }
+}
+
+let apiOk=false,dadosOk=false;
+function criarPlayer(){ if(!apiOk||!dadosOk||player) return;
+  player=new YT.Player("player",{videoId:(V&&V.id)||IND[0]?.id,playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:0},
+    events:{onReady:()=>{pronto=true;if(location.search.includes("mudo")) player.mute();setInterval(tick,40);}}});
+}
+window.onYouTubeIframeAPIReady=()=>{apiOk=true;criarPlayer();};
+if(window.YT&&YT.loaded) apiOk=true;
+
+$("lista").onclick=e=>{const it=e.target.closest(".it"); if(!it) return; if(modo==="preg") abrir(it.dataset.id); else tocar(+it.dataset.i);};
+$("cards").onclick=e=>{const c=e.target.closest(".cd"); if(!c) return; const ini=+c.dataset.ini;
+  if(modo==="feed"){ fila=V.recortes.map(r=>({...r,id:V.id})); modo="preg"; $("tPreg").classList.add("on"); $("tFeed").classList.remove("on"); }
+  tocar(fila.findIndex(r=>r.ini===ini));};
+$("tx").onclick=e=>{const p=e.target.closest("p"); if(!p||!pronto) return; tocando=null; renderCards(); player.seekTo(V.frases[+p.dataset.i][0],true); player.playVideo();};
+$("tl").onclick=e=>{if(!V||!pronto) return; const b=$("tl").getBoundingClientRect(); tocando=null; player.seekTo((e.clientX-b.left)/b.width*V.frases.at(-1)[1],true); player.playVideo();};
+$("bTocar").onclick=()=>{ if(tocando&&pronto&&player.getPlayerState()===1){player.pauseVideo();return;} if(tocando&&pronto){player.playVideo();return;} tocar(pos<0?0:pos); };
+$("bAnt").onclick=()=>tocar(pos-1); $("bProx").onclick=()=>tocar(pos+1);
+for(const b of ["bResp","bSeg"]) $(b).onclick=()=>$(b).classList.toggle("on");
+$("vel").onchange=()=>pronto&&player.setPlaybackRate(+$("vel").value);
+for(const id of ["fP","fC","fN","fB"]) $(id).addEventListener("input",()=>{pos=-1;renderLista(); if(V&&modo==="preg") abrir(V.id);});
+$("tPreg").onclick=()=>{modo="preg";$("tPreg").classList.add("on");$("tFeed").classList.remove("on");pos=-1;renderLista(); if(V) abrir(V.id);};
+$("tFeed").onclick=()=>{modo="feed";$("tFeed").classList.add("on");$("tPreg").classList.remove("on");pos=-1;renderLista();};
+document.addEventListener("keydown",e=>{ if(e.target.matches("input,select")) return;
+  if(e.key===" "){e.preventDefault();$("bTocar").click();} if(e.key==="j") tocar(pos-1); if(e.key==="k") tocar(pos+1);});
+
+Promise.all([fetch("dados/indice.json").then(r=>r.json()),fetch("dados/feed.json").then(r=>r.json())]).then(([i,f])=>{
+  IND=i; FEED=f.sort((a,b)=>(b.nota||0)-(a.nota||0)||(b.d||"").localeCompare(a.d||""));
+  const pc={}; IND.forEach(x=>pc[x.pregador]=(pc[x.pregador]||0)+1);
+  $("fP").innerHTML+=Object.entries(pc).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<option value="${esc(p)}">${esc(p)} (${n})</option>`).join("");
+  $("fC").innerHTML+=Object.keys(COR).map(c=>`<option>${esc(c)}</option>`).join("");
+  renderLista(); dadosOk=true; criarPlayer(); if(IND[0]) abrir(IND[0].id);
+});
+}
+</script>
+</body>
+</html>
