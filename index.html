@@ -23,12 +23,12 @@ header h1{font:700 19px/1.1 Inter;margin:0}header h1 small{display:block;font-we
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
 .chips button{flex:none;min-height:34px;border-radius:999px;font-size:13.5px;padding:0 13px}
 .chips button.on{background:var(--fire);border-color:var(--fire);color:#1a0800;font-weight:600}
-#palco{position:relative;width:min(100%,calc((100svh - 330px) * 9 / 16));min-width:240px;aspect-ratio:9/16;margin:0 auto;border-radius:18px;overflow:hidden;background:#000}
+#palco{container-type:inline-size;position:relative;width:min(100%,calc((100svh - 330px) * 9 / 16));min-width:240px;aspect-ratio:9/16;margin:0 auto;border-radius:18px;overflow:hidden;background:#000}
 #palco .yt{position:absolute;top:0;height:100%;width:316.05%;left:50%;transform:translateX(-50%)}
 #palco .yt iframe{width:100%;height:100%;border:0}
 #toque{position:absolute;inset:0;pointer-events:none}
 #palco.ativo #toque{pointer-events:auto}
-#leg{position:absolute;left:10%;right:10%;top:60%;text-align:center;font:700 17px/1.2 Lora,Georgia,serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px #000;pointer-events:none}
+#leg{position:absolute;left:8%;right:8%;top:60%;text-align:center;font:700 clamp(13px,6.4cqw,19px)/1.2 Lora,Georgia,serif;overflow-wrap:anywhere;max-height:30%;overflow:hidden;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 2px #000;pointer-events:none}
 #selo{position:absolute;top:10px;left:10px;font-size:12px;font-weight:600;background:rgba(0,0,0,.6);padding:4px 9px;border-radius:999px;pointer-events:none}
 #prog{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;pointer-events:none}
 #prog div{flex:1;height:4px;background:rgba(255,255,255,.28);border-radius:4px;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#fff}
@@ -69,6 +69,21 @@ nav .in{max-width:520px;margin:0 auto;display:flex;gap:12px;overflow-x:auto;scro
 .av.on{color:var(--ink);font-weight:600}.av.on span{border-color:var(--fire);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fire)}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#111;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:92vw;text-align:center}
 .toast.on{opacity:1}
+.acoes2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.rep{color:#ff6b6b;border-color:#5a2a2a}.rep.feito{background:#3a1616}
+#folha{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:9}
+#folha.on{display:flex}
+#folha .cx{background:var(--pn);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#folha h3{margin:0 0 4px;font:700 18px/1.2 Inter}#folha p{margin:0 0 12px;color:var(--mu);font-size:14px}
+#motivos{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#motivos button{min-height:36px;border-radius:999px;font-size:13.5px;padding:0 12px}
+#motivos button.on{background:#ff6b6b;border-color:#ff6b6b;color:#200}
+textarea{width:100%;min-height:96px;font:16px/1.4 Inter;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--fire)}
+.fb{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px}
+.fb .env{background:var(--ink);color:#111;font-weight:700;border-color:var(--ink)}
+.nota-salva{font-size:13px;color:var(--mu);margin-top:8px;background:var(--pn);border-radius:10px;padding:8px 10px}
+.rk .no{color:#ff6b6b;font-size:12px;font-weight:600}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -94,6 +109,8 @@ nav .in{max-width:520px;margin:0 auto;display:flex;gap:12px;overflow-x:auto;scro
       </div>
       <div class="info"><h2 id="tit"></h2><p id="sub"></p></div>
       <div class="acoes"><button id="bAnt" aria-label="Recorte anterior">◀</button><button id="bApr" class="apr">Aprovar</button><button id="bProx">Próximo ▶</button></div>
+      <div class="acoes2"><button id="bRep" class="rep">✕ Reprovar</button><button id="bObs">✎ Observação</button></div>
+      <div class="nota-salva" id="notaSalva" hidden></div>
       <div class="cont" id="cont"></div>
     </div>
 
@@ -106,6 +123,12 @@ nav .in{max-width:520px;margin:0 auto;display:flex;gap:12px;overflow-x:auto;scro
   </div>
 </div>
 <nav aria-label="Pregadores"><div class="in" id="avs"></div></nav>
+<div id="folha" role="dialog" aria-modal="true" aria-labelledby="fTit"><div class="cx">
+  <h3 id="fTit">Reprovar recorte</h3><p id="fSub">Por que este recorte não serve?</p>
+  <div id="motivos"></div>
+  <textarea id="fTxt" placeholder="Escreva aqui (opcional)"></textarea>
+  <div class="fb"><button id="fCanc">Cancelar</button><button id="fEnv" class="env">Enviar</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
@@ -118,7 +141,10 @@ const ini2=n=>n.split(/\s+/).filter(w=>w.length>2||/^[A-Z]/.test(w)).slice(0,2).
 const CATS=["Todas","Frase de impacto","Exortação","Engraçado","História","Encorajamento","Profundo","Ensino"];
 let CFG=null,P=null,lista=[],pos=0,cat="Todas",soPreg=null,porPreg=false,player=null,apiOk=!!(window.YT&&YT.loaded),jaTocou=false,atual=null,palavras={},fim=false;
 const aprov=new Set(JSON.parse((()=>{try{return localStorage.getItem("ctf-aprov")}catch(e){return null}})()||"[]"));
-const salvarAprov=()=>{try{localStorage.setItem("ctf-aprov",JSON.stringify([...aprov]))}catch(e){}};
+const fb=JSON.parse((()=>{try{return localStorage.getItem("ctf-fb")}catch(e){return null}})()||"{}"); // chave -> {rep:motivo, obs:texto}
+const salvarAprov=()=>{try{localStorage.setItem("ctf-aprov",JSON.stringify([...aprov]));localStorage.setItem("ctf-fb",JSON.stringify(fb))}catch(e){}};
+const MOTIVOS=["Corta no meio da ideia","Fora de contexto","Longo demais","Não representa a mensagem","Áudio ou imagem ruim","Assunto sensível","Outro"];
+let modoFolha="rep",motivoSel="";
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200);}
 
 async function iniciar(){
@@ -174,23 +200,52 @@ function pintarAprov(){
   const ok=atual&&aprov.has(atual.k);
   for(const b of [$("bApr"),$("fApr")]) b.classList.toggle("feito",ok);
   $("bApr").textContent=ok?"✓ Aprovado":"Aprovar"; $("fApr").textContent=ok?"✓ Aprovado (desfazer)":"Aprovar e publicar";
+  const f=atual&&fb[atual.k]||{};
+  $("bRep").classList.toggle("feito",!!f.rep); $("bRep").textContent=f.rep?"✕ Reprovado":"✕ Reprovar";
+  const t=[f.rep?"Reprovado: "+f.rep:"",f.obs?"Observação: "+f.obs:""].filter(Boolean).join(" · ");
+  $("notaSalva").hidden=!t; $("notaSalva").textContent=t;
 }
-async function enviar(k,acao){
+function abrirFolha(m){
+  if(!atual) return; modoFolha=m; motivoSel=""; const f=fb[atual.k]||{};
+  $("fTit").textContent=m==="rep"?"Reprovar recorte":"Observação sobre o recorte";
+  $("fSub").textContent=m==="rep"?"Por que este recorte não serve?":"Seu feedback fica salvo junto com o recorte.";
+  $("motivos").hidden=m!=="rep";
+  $("motivos").innerHTML=MOTIVOS.map(x=>`<button data-m="${esc(x)}">${esc(x)}</button>`).join("");
+  $("fTxt").value=m==="obs"?(f.obs||""):""; $("fTxt").placeholder=m==="rep"?"Detalhe o motivo (opcional)":"Ex.: ótimo para o Instagram; cortar a primeira frase";
+  $("fEnv").textContent=m==="rep"?"Reprovar":"Salvar";
+  player?.pauseVideo?.(); $("folha").classList.add("on"); setTimeout(()=>$("fTxt").focus(),50);
+}
+async function enviarFolha(){
+  const txt=$("fTxt").value.trim(); const k=atual.k;
+  if(modoFolha==="rep"&&!motivoSel&&!txt){ toast("Escolha um motivo ou escreva"); return; }
+  if(modoFolha==="obs"&&!txt){ toast("Escreva a observação"); return; }
+  $("fEnv").disabled=true;
+  try{ await enviar(k,modoFolha==="rep"?"reprovar":"observacao",modoFolha==="rep"?motivoSel:"",txt); }
+  catch(e){ toast("Não consegui enviar. Tente de novo."); $("fEnv").disabled=false; return; }
+  $("fEnv").disabled=false; fb[k]=fb[k]||{};
+  if(modoFolha==="rep"){ fb[k].rep=[motivoSel,txt].filter(Boolean).join(" — "); aprov.delete(k); toast("Reprovado. Obrigado pelo motivo."); }
+  else { fb[k].obs=txt; toast("Observação salva"); }
+  salvarAprov(); $("folha").classList.remove("on"); pintarAprov(); renderRank();
+  if(modoFolha==="rep") setTimeout(()=>prox(1),600);
+}
+async function enviar(k,acao,motivo,obs){
   const f=CFG.form; const body={["field_"+f.f_chave]:k,["field_"+f.f_acao]:f.acao_ids[acao],["field_"+f.f_pregador]:P.nome};
+  if(motivo) body["field_"+f.f_motivo]=motivo; if(obs) body["field_"+f.f_obs]=obs;
   const r=await fetch(`https://database.archanjo.co/api/database/views/form/${f.slug}/submit/`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   if(!r.ok) throw new Error(r.status);
 }
 async function alternarAprov(){
   if(!atual) return; const ja=aprov.has(atual.k);
   try{ await enviar(atual.k,ja?"desfazer":"aprovar"); }catch(e){ toast("Não consegui enviar. Tente de novo."); return; }
-  if(ja){aprov.delete(atual.k);toast("Aprovação desfeita");} else {aprov.add(atual.k);toast("Aprovado: será recortado e publicado");}
+  if(ja){aprov.delete(atual.k);toast("Aprovação desfeita");} else {aprov.add(atual.k); if(fb[atual.k]) delete fb[atual.k].rep; toast("Aprovado: será recortado e publicado");}
   salvarAprov(); pintarAprov(); renderRank();
 }
+function semCC(){ try{ player.setOption("captions","track",{}); player.unloadModule("captions"); player.unloadModule("cc"); }catch(x){} } // desliga a legenda automática do YouTube (a nossa fica por cima)
 function criarPlayer(){
   if(player||!apiOk||!atual) return;
-  player=new YT.Player("player",{videoId:atual.v,playerVars:{controls:0,disablekb:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,fs:0,cc_load_policy:0,start:Math.floor(atual.f[0][0])},
+  player=new YT.Player("player",{videoId:atual.v,playerVars:{cc_lang_pref:'none',controls:0,disablekb:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,fs:0,cc_load_policy:0,start:Math.floor(atual.f[0][0])},
     events:{onReady:()=>{ if(location.search.includes("mudo")) player.mute(); player.cueVideoById({videoId:atual.v,startSeconds:atual.f[0][0]}); setInterval(tick,40); },
-            onStateChange:e=>{ if(e.data===1){ if(!jaTocou){jaTocou=true;$("palco").classList.add("ativo");$("ini").classList.remove("on");} if(location.search.includes("mudo")) player.mute(); } }}});
+            onApiChange:()=>semCC(), onStateChange:e=>{ if(e.data===1||e.data===3) semCC(); if(e.data===1){ if(!jaTocou){jaTocou=true;$("palco").classList.add("ativo");$("ini").classList.remove("on");} if(location.search.includes("mudo")) player.mute(); } }}});
 }
 window.onYouTubeIframeAPIReady=()=>{apiOk=true;criarPlayer();};
 function tick(){
@@ -207,7 +262,7 @@ function tick(){
 }
 function terminar(){ fim=true; player.pauseVideo(); $("fimTxt").textContent=`Fim do recorte · ${pos+1} de ${lista.length}`; $("fimc").classList.add("on"); }
 function prox(d){ if(!lista.length) return; pos=(pos+d+lista.length)%lista.length; mostrar(true); }
-const linha=r=>`<div class="rk" data-k="${esc(r.k)}"><b>${r.rank}</b><div><div class="t">${esc(r.t)}</div><div class="m">${esc(r.c)} · ${mmss(r.dl)}${porPreg?"":" · "+esc(r.pt)}${aprov.has(r.k)||r.s==="Aprovado"||r.s==="Publicado"?' · <span class="ok">✓ '+(r.s==="Publicado"?"publicado":"aprovado")+"</span>":""}</div></div><div class="n${r.n>=9?" a":""}">${r.n}</div></div>`;
+const linha=r=>`<div class="rk" data-k="${esc(r.k)}"><b>${r.rank}</b><div><div class="t">${esc(r.t)}</div><div class="m">${esc(r.c)} · ${mmss(r.dl)}${porPreg?"":" · "+esc(r.pt)}${fb[r.k]?.rep||r.s==="Reprovado"?' · <span class="no">✕ reprovado</span>':""}${aprov.has(r.k)||r.s==="Aprovado"||r.s==="Publicado"?' · <span class="ok">✓ '+(r.s==="Publicado"?"publicado":"aprovado")+"</span>":""}</div></div><div class="n${r.n>=9?" a":""}">${r.n}</div></div>`;
 function renderRank(){
   if(!P) return;
   $("sGer").classList.toggle("on",!porPreg); $("sPor").classList.toggle("on",porPreg);
@@ -238,8 +293,12 @@ $("vPre").onclick=e=>{const c=e.target.closest(".pr"); if(!c) return; soPreg=c.d
 $("toque").onclick=()=>{ if(!player) return; if(player.getPlayerState()===1) player.pauseVideo(); else player.playVideo(); };
 $("bProx").onclick=()=>prox(1); $("bAnt").onclick=()=>prox(-1); $("fProx").onclick=()=>prox(1);
 $("fDeNovo").onclick=()=>mostrar(true);
+$("bRep").onclick=()=>abrirFolha("rep"); $("bObs").onclick=()=>abrirFolha("obs");
+$("motivos").onclick=e=>{const b=e.target.closest("button"); if(!b) return; motivoSel=motivoSel===b.dataset.m?"":b.dataset.m; for(const x of $("motivos").children) x.classList.toggle("on",x.dataset.m===motivoSel);};
+$("fCanc").onclick=()=>$("folha").classList.remove("on"); $("folha").onclick=e=>{ if(e.target.id==="folha") $("folha").classList.remove("on"); };
+$("fEnv").onclick=enviarFolha;
 $("bApr").onclick=alternarAprov; $("fApr").onclick=alternarAprov;
-document.addEventListener("keydown",e=>{ if(e.target.matches("input")) return; if(e.key==="ArrowRight") prox(1); if(e.key==="ArrowLeft") prox(-1); if(e.key===" "&&jaTocou){e.preventDefault();$("toque").click();} });
+document.addEventListener("keydown",e=>{ if(e.target.matches("input,textarea")) return; if(e.key==="Escape") $("folha").classList.remove("on"); if(e.key==="ArrowRight") prox(1); if(e.key==="ArrowLeft") prox(-1); if(e.key===" "&&jaTocou){e.preventDefault();$("toque").click();} });
 iniciar();
 }
 </script>
