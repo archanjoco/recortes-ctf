@@ -206,13 +206,13 @@ async function mostrar(tocar){
   if(!palavras[r.v]) palavras[r.v]=fetch("dados/v/"+r.v+".json").then(x=>x.json()).catch(()=>({}));
   const pv=await palavras[r.v]; if(lista[pos]!==r) return;
   const d=pv[r.k]||{w:[],f:[[r.i,r.e]]};
-  const fs=juntar(d.f.length?d.f:[[r.i,r.e]], CEL?1.2:0);
+  const fs=juntar(d.f.length?d.f:[[r.i,r.e]], 0);
   atual={...r,w:blocos(d.w),f:fs,dl:fs.reduce((t,[a,b])=>t+b-a,0)};
   if(!player) return criarPlayer();
   const ini=atual.f[0][0];
   if(!CEL&&(tocar||jaTocou)){ if(Math.abs(ini-r.i)>0.3) player.seekTo(ini,true); } else player.cueVideoById({videoId:r.v,startSeconds:ini});
 }
-// no celular cada salto obriga o YouTube a recarregar: só pula silêncio de 1,2 s ou mais
+// silêncio: até 3 s passa acelerado (2x, sem recarregar); só silêncio maior que 3 s é pulado
 function juntar(f,g){ const o=[]; for(const [a,b] of f){ if(o.length&&a-o[o.length-1][1]<g) o[o.length-1][1]=b; else o.push([a,b]); } return o; }
 let saltoEm=0,saltoPara=-1;
 function blocos(ws){ // até 3 palavras por legenda, quebrando na pontuação
@@ -278,7 +278,8 @@ function criarPlayer(){
 $("som").onclick=e=>{ e.stopPropagation(); player.pauseVideo(); player.unMute(); player.setVolume(100); $("som").classList.remove("on"); };
 // velocidade: 1x → 1,25x → 1,5x → 2x (fica salva)
 const VELS=[1,1.25,1.5,2]; let vel=+localStorage.getItem("ctf-vel")||1;
-function aplicarVel(){ try{ if(player.getPlaybackRate()!==vel) player.setPlaybackRate(vel); }catch(_){} $("vel").textContent=String(vel).replace(".",",")+"x"; }
+let taxaAtual=0; function taxa(x){ if(x===taxaAtual) return; taxaAtual=x; try{ player.setPlaybackRate(x); }catch(_){} }
+function aplicarVel(){ taxaAtual=0; taxa(vel); $("vel").textContent=String(vel).replace(".",",")+"x"; }
 $("vel").onclick=e=>{ e.stopPropagation(); vel=VELS[(VELS.indexOf(vel)+1)%VELS.length]; localStorage.setItem("ctf-vel",vel); aplicarVel(); };
 $("vel").textContent=String(vel).replace(".",",")+"x";
 window.onYouTubeIframeAPIReady=()=>{apiOk=true;criarPlayer();};
@@ -289,7 +290,9 @@ function tick(){
     const j=f.findIndex(g=>t<g[1]-0.02);
     if(j===-1||t>=atual.e-0.05){ terminar(); return; }
     // um salto por vez: enquanto o YouTube carrega o ponto novo, não manda saltar de novo (era isso que travava)
-    if(t<f[j][0]-0.06&&!(saltoPara===f[j][0]&&Date.now()-saltoEm<2500)){ saltoPara=f[j][0]; saltoEm=Date.now(); player.seekTo(f[j][0],true); }
+    const noSilencio=t<f[j][0]-0.06, buraco=f[j][0]-(j?f[j-1][1]:atual.i);
+    if(noSilencio&&buraco>3){ if(!(saltoPara===f[j][0]&&Date.now()-saltoEm<2500)){ saltoPara=f[j][0]; saltoEm=Date.now(); player.seekTo(f[j][0],true); } }
+    else taxa(noSilencio?2:vel);
   }
   let feito=0; for(const [a,b] of f){ if(t>=b) feito+=b-a; else { if(t>a) feito+=t-a; break; } }
   $("pb").style.width=Math.min(100,100*feito/(atual.dl||1))+"%"; $("pt").textContent=mmss(feito)+" / "+mmss(atual.dl);
